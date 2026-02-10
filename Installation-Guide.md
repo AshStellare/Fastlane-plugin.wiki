@@ -13,10 +13,10 @@ By the end of this tutorial,you will have a foundational understanding of how th
 * Ubuntu Version "21.0.10". 
 * An internet connection
 
-**# Get Started**
+# **# Get Started**
 
 ## Start by:
-**## Update packages**
+**## Updating packages**
 Run the following commands:
 ```
 sudo apt update
