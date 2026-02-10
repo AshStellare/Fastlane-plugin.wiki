@@ -1,5 +1,4 @@
 # ** Overview**
-**# Get Started**
 
 This tutorial will guide you through your interactions with the F-Droid Fastlane Plugin. We will install Java, Android SDK, Fdroidserver, Fastlane and finally the F-Droid Fastlane Plugin.
 
@@ -11,9 +10,10 @@ By the end of this tutorial,you will have a foundational understanding of how th
 
 ** What you'll need**
 
-* Latest Ubuntu Version. 
+* Ubuntu Version "21.0.10". 
 * An internet connection
 
+**# Get Started**
 
 ## Start by:
 **## Update packages**
@@ -269,32 +269,6 @@ You have successfully installed the F-Droid Fastlane plugin. Congratulations!
 You have installed Fastlane, Fdroidserver and the F-Droid Fastlane Plugin. Curious to see what else you can do with F-Droid Fastlane Plugin?
 See our how-to guides, packed with instructions to help you achieve specific goals with the F-Droid Fastlane Plugin.
 
-**# ## How-to Guides**
-How-to Request an App to be packaged on fdroid.org
-1. Create a GitLab account
-Go to https://gitlab.com/users/sign_up and register.
-
-Then log in at https://gitlab.com/users/sign_in.
-Explanation: F‑Droid’s repositories are hosted on GitLab, so you need an account to interact with them.
-
-2. Create a GitLab Personal Access Token
-Navigate to https://gitlab.com/-/user_settings/personal_access_tokens (gitlab.com in Bing).](https://gitlab.com/-/user_settings/personal_access_tokens?page=1&state=active&sort=expires_asc
-
-Create a new token with API scope enabled.You will see a page as below
-<img width="1875" height="892" alt="image" src="https://github.com/user-attachments/assets/6f0fe732-1838-45a6-95fe-638bf9bf0736" />
-
-Click on the "Add new token" button. You will now be at the page as below.
-<img width="1871" height="983" alt="image" src="https://github.com/user-attachments/assets/fd642f58-a8e8-460c-befc-e17379e8fb01" />
-
-
-Copy and save the token securely — you’ll need it for Fastlane.
-
-Explanation: The token allows Fastlane to authenticate and request packaging on your behalf.
-
-Create a token called "fdroid-RFP-token". Its description will be "token used to create a Request for packaging issue on f-droid.org". Its scope will be "api Grants complete read/write access to the API, including all groups and projects, the container registry, the dependency proxy, and the package registry." Select the date you'd want the token to expire. By default Gitlab puts the expiry date a year from the the date of creation.
-
-It will be somewhat as below.
-<img width="1881" height="893" alt="image" src="https://github.com/user-attachments/assets/c1fb3d05-20e2-453a-8a4a-f9e034413b1c" />
 
 
 
