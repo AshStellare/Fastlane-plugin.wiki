@@ -1,5 +1,5 @@
-##Overview
-** Get Started**
+# ** Overview**
+**# Get Started**
 
 This tutorial will guide you through your interactions with the F-Droid Fastlane Plugin. We will install Java, Android SDK, Fdroidserver, Fastlane and finally the F-Droid Fastlane Plugin.
 
@@ -15,11 +15,9 @@ By the end of this tutorial,you will have a foundational understanding of how th
 * An internet connection
 
 
-
+## Start by:
 **## Update packages**
-
 Run the following commands:
-
 ```
 sudo apt update
 ```
@@ -78,3 +76,197 @@ Add ANDROID_HOME permanently to the shell:
 ```
 echo export ANDROID_HOME=$ANDROID_HOME >> ~/.bashrc
 ```
+
+## Install F‑Droid Server and Fastlane Dependencies
+
+### Install fdroidserver  
+This package provides the tools needed to interact with F‑Droid repositories.  
+```
+sudo apt install fdroidserver
+```
+
+### Install Ruby and build essentials  
+Ruby is required for Fastlane, and the extra libraries ensure compatibility with plugins and native extensions.  
+```
+sudo apt install ruby-full build-essential cmake pkg-config libssl-dev libssh2-1-dev libgit2-dev libzstd-dev
+```
+
+### Alias bundler commands (Ruby 3.2 on Ubuntu)  
+Since Ubuntu ships Ruby 3.2, bundler is installed as `bundle3.2` and `bundler3.2`. Alias them for consistency:  
+```
+echo 'alias bundle=bundle3.2' >> ~/.bashrc
+echo 'alias bundler=bundler3.2' >> ~/.bashrc
+source ~/.bashrc
+```
+### Install Fastlane
+Create a directory, `fastlane-directory` and move into it:  
+```
+mkdir fastlane-directory && cd fastlane-directory
+```
+Inside the directory, create a Gemfile
+```
+touch Gemfile
+```
+open the Gemfile: 
+```
+nano Gemfile
+```
+Add the following content:
+```
+source "https://rubygems.org"
+
+gem "fastlane"
+gem "bundler"
+```
+Then save CTRL+O , ENTER then CRTL+X(to exit)
+
+### Install Fastlane  
+```
+bundle install
+```
+Note: If you see a `Bundler::PermissionError`, it means Bundler is trying to write to the system gem cache. Either run `sudo bundle install` (system‑wide) or configure Bundler to install gems locally with:
+```
+bundle config set --local path 'vendor/bundle'
+bundle install
+```
+
+### Confirm Fastlane installation  
+Run:  
+```
+bundle exec fastlane --version
+```
+Expected output:
+```
+fastlane installation at path:
+/home/[user]/android-sdk-linux/fastlane-directory/vendor/bundle/ruby/3.2.0/gems/fastlane-2.232.0/bin/fastlane
+-----------------------------
+[✔] 🚀 
+fastlane 2.232.0
+```
+### Initialize a Fastlane Project
+Initialize a Fastlane project and answer the prompts appropriately.
+```
+bundler exec fastlane init
+```
+Expected output:
+```
+✔] 🚀 
+[✔] Looking for iOS and Android projects in current directory...
+[09:53:59]: Created new folder './fastlane'.
+[09:53:59]: No iOS or Android projects were found in directory '/home/ashleyt/android-sdk-linux/fastlane-directory'
+[09:53:59]: Make sure to `cd` into the directory containing your iOS or Android app
+[09:53:59]: Alternatively, would you like to manually setup a fastlane config in the current directory instead? (y/n)
+y
+[09:54:06]: -----------------------------
+[09:54:06]: --- Welcome to fastlane 🚀 ---
+[09:54:06]: -----------------------------
+[09:54:06]: fastlane can help you with all kinds of automation for your mobile app
+[09:54:06]: We recommend automating one task first, and then gradually automating more over time
+[09:54:06]: ------------------------------------------------------------
+[09:54:06]: --- Setting up fastlane so you can manually configure it ---
+[09:54:06]: ------------------------------------------------------------
+[09:54:06]: It looks like your project isn't set up to do automatic version incrementing
+[09:54:06]: To enable fastlane to handle automatic version incrementing for you, please follow this guide:
+[09:54:06]: 	https://developer.apple.com/library/content/qa/qa1827/_index.html
+[09:54:06]: Afterwards check out the fastlane docs on how to set up automatic build increments
+[09:54:06]: 	https://docs.fastlane.tools/getting-started/ios/beta-deployment/#best-practices
+[09:54:06]: --------------------------------------------------------
+[09:54:06]: --- ✅  Successfully generated fastlane configuration ---
+[09:54:06]: --------------------------------------------------------
+[09:54:06]: Generated Fastfile at path `./fastlane/Fastfile`
+[09:54:06]: Generated Appfile at path `./fastlane/Appfile`
+[09:54:06]: Gemfile and Gemfile.lock at path `Gemfile`
+[09:54:06]: Please check the newly generated configuration files into git along with your project
+[09:54:06]: This way everyone in your team can benefit from your fastlane setup
+[09:54:06]: Continue by pressing Enter ⏎
+
+[09:54:10]: fastlane will collect the number of errors for each action to detect integration issues
+[09:54:10]: No sensitive/private information will be uploaded, more information: https://docs.fastlane.tools/#metrics
+[09:54:10]: ----------------------
+[09:54:10]: --- fastlane lanes ---
+[09:54:10]: ----------------------
+[09:54:10]: fastlane uses a `Fastfile` to store the automation configuration
+[09:54:10]: Within that, you'll see different lanes.
+[09:54:10]: Each is there to automate a different task, like screenshots, code signing, or pushing new releases
+[09:54:10]: Continue by pressing Enter ⏎
+
+[09:54:11]: --------------------------------------
+[09:54:11]: --- How to customize your Fastfile ---
+[09:54:11]: --------------------------------------
+[09:54:11]: Use a text editor of your choice to open the newly created Fastfile and take a look
+[09:54:11]: You can now edit the available lanes and actions to customize the setup to fit your needs
+[09:54:11]: To get a list of all the available actions, open https://docs.fastlane.tools/actions
+[09:54:11]: Continue by pressing Enter ⏎
+
+[09:54:13]: ------------------------------
+[09:54:13]: --- Where to go from here? ---
+[09:54:13]: ------------------------------
+[09:54:13]: 📸  Learn more about how to automatically generate localized App Store screenshots:
+[09:54:13]: 		https://docs.fastlane.tools/getting-started/ios/screenshots/
+[09:54:13]: 👩‍✈️  Learn more about distribution to beta testing services:
+[09:54:13]: 		https://docs.fastlane.tools/getting-started/ios/beta-deployment/
+[09:54:13]: 🚀  Learn more about how to automate the App Store release process:
+[09:54:13]: 		https://docs.fastlane.tools/getting-started/ios/appstore-deployment/
+[09:54:13]: 👩‍⚕️  Learn more about how to setup code signing with fastlane
+[09:54:13]: 		https://docs.fastlane.tools/codesigning/getting-started/
+[09:54:13]: 
+[09:54:13]: To try your new fastlane setup, just enter and run
+[09:54:13]: $ fastlane custom_lane
+```
+**## Install F-Droid Fastlane Plugin into the initialized Fastlane Project**
+Let's now add the F-Droid Fastlane Plugin into our Fastlane project.
+
+The F-Droid Fastlane plugin is available on Github at https://github.com/PaulMayero/fastlane-plugin-fdroid . To have it installed in the initialized Fastlane project, execute the command below.
+```
+bundle exec fastlane add_plugin fdroid
+```
+The fdroid fastlane plugin will be succesfully installed. 
+To verify its installation, run the command:
+```
+bundle exec fastlane fdroid
+```
+```
+Expected Output:
+[✔] 🚀 
++---------------------------------------------------------------------------+
+|                               Used plugins                                |
++------------------------+---------+----------------------------------------+
+| Plugin                 | Version | Action                                 |
++------------------------+---------+----------------------------------------+
+| fastlane-plugin-fdroid | 1.0.0   | fdroid_request_app_for_packaging,      |
+|                        |         | fdroid_set_up_nightly_repo_on_github,  |
+|                        |         | fdroid_set_up_nightly_repo_on_gitlab,  |
+|                        |         | fdroid_submit_repo_to_dapper_registry  |
++------------------------+---------+----------------------------------------+
+
+[10:21:36]: ------------------------------
+[10:21:36]: --- Step: default_platform ---
+[10:21:36]: ------------------------------
++------------------------+
+|      Lane Context      |
++------------------+-----+
+| DEFAULT_PLATFORM | ios |
++------------------+-----+
+[10:21:36]: Could not find lane 'ios fdroid'. Available lanes: ios custom_lane
+
++---------------------------------------+
+|           fastlane summary            |
++------+------------------+-------------+
+| Step | Action           | Time (in s) |
++------+------------------+-------------+
+| 1    | default_platform | 0           |
++------+------------------+-------------+
+
+[10:21:36]: fastlane finished with errors
+
+[!] Could not find lane 'ios fdroid'. Available lanes: ios custom_lane
+```
+
+You have successfully installed the F-Droid Fastlane plugin. Congratulations!
+
+**# ## Next Steps**
+
+You have installed Fastlane, Fdroidserver and the F-Droid Fastlane Plugin. Curious to see what else you can do with F-Droid Fastlane Plugin?
+See our how-to guides, packed with instructions to help you achieve specific goals with the F-Droid Fastlane Plugin.
+
+**# ## How-to Guides**
